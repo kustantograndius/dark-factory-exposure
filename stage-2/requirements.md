@@ -1,0 +1,23 @@
+# Stage 1 Constraints
+- Python 3.12, standard lib only.
+- Persistence in DATA_DIR.
+- Requests with 'day' for state-changing operations.
+- Version: MAJOR.MINOR.PATCH (non-negative integers).
+- Package name: ^[a-z0-9][a-z0-9-]{0,63}$
+- Id: ^[A-Za-z0-9_.:-]{1,64}$
+- /health: 60s
+- Concurrent: 50
+- Timeout: 1s
+# Additional Requirements
+- Authorization: Bearer <token> (except /health and /_test/)
+- 401 unauthenticated for missing/unknown token.
+- 403 forbidden for unauthorized token.
+- 404 not_found for unknown id.
+- 422 validation_failed for malformed body, wrong type, out of range, or unknown fields.
+- POST /_test/reset: replaces state, returns 204.
+- Roles: feed, scanner, team, ops.
+- Tokens: unique strings.
+- Criticality: 1-5.
+- Windows: non-empty list of distinct integers 0-6.
+- Highest accepted day rises only with 200/201.
+- State persists to disk.
