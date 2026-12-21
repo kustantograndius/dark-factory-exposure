@@ -46,11 +46,23 @@ Quota exhaustion is why several seat turns were served by lite models,
 whose verification tables sometimes substituted static analysis for
 container probes. The coordinator returned summary-only verdicts, and
 the run record in `room.json` shows both the weak tables and the
-corrections. Final stage acceptance in this submission rests on the
-container probes recorded there. On 21 Dec the coordinator's attempt
-order was switched to Groq-first while Gemini buckets were exhausted,
-and seat conversations were restarted several times when turns died in
-generation; all of this is visible in `room.json`.
+corrections. On 21 Dec the coordinator's attempt order was switched to
+Groq-first while Gemini buckets were exhausted, then to Gemini-first
+after the 08:00 UTC quota reset; seat conversations were restarted
+several times when turns died in generation; all of this is visible in
+`room.json`. Two acceptances in this run were weaker than the mandates
+require and are not hidden: the reviewer's Stage 1 acceptance (21 Dec
+09:57 UTC) rested on the seat-written tests, not on a per-requirement
+container-probe table, and the coordinator's Stage 1 completion claim
+(21 Dec 11:41 UTC) was not backed by container-probe evidence. The
+seats attempted container builds with `bin/run-image.sh` several times;
+none completed inside the seat tool timeout (one failed on an uppercase
+image tag, one was killed mid-build), so clean-container verification
+of the stage folders is **not** claimed here. The operator's own
+build/test of this result repository was additionally barred by a
+security review during the run; verification evidence therefore rests
+on the seats' own runs recorded in `room.json` (including a passing
+unittest run with `GET /health` 200 on 21 Dec 12:57 UTC).
 
 ## Restarts and run history (disclosed)
 
@@ -77,8 +89,28 @@ here.
 
 ## Stage status
 
-[TO FILL AT PACKAGING: per-stage finality, commit hashes, probe
-evidence summary, known gaps stated plainly.]
+- **Stage 1 (`stage-1/`)** — factory-declared complete 21 Dec 11:41
+  UTC. Deliverable: COPY-only Dockerfile from `python:3.12-slim`, a
+  stdlib-only service implementing `GET /health` and the
+  `POST /_test/reset` stub, plus storage scaffolding and seat-written
+  tests (`test_service.py`, passing in the seats' runs). Known gaps,
+  stated plainly: most of the Stage 1 specification (days/versions
+  CRUD, plans and the planner, exposures, dashboard) is **not**
+  implemented; the folder is a skeleton that builds and serves its two
+  implemented endpoints, and Stage 1 does not meet its full
+  specification. The `RUN mkdir` step that blocked this VM's builder
+  was removed by the factory on 21 Dec 08:51 UTC.
+- **Stage 2 (`stage-2/`)** — dispatched 21 Dec 11:43 UTC after the
+  factory declared Stage 1 complete; in progress at packaging time.
+  It extends the Stage 1 skeleton with an authentication/endpoint
+  framework and expanded storage; it is not final and does not meet
+  the Stage 2 specification. `stage-1/` was left untouched by the
+  Stage 2 job, per the chain rule.
+- **Stages 3–4** — not reached.
+- Commit history: the factory's local commits are recorded in
+  `room.json` (mandates, then work-item commits on 20 Dec); the public
+  repository was assembled at packaging from the factory's folders
+  unchanged (seat scratch files excluded).
 
 ## What is in this submission
 
